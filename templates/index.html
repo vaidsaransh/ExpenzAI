@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Expenz V2 — Expensz AI & Fluid Ledger</title>
+  <meta name="description" content="Redesigned modern expense tracker engineered with Apple design language, Expensz AI intelligence, and Emil Kowalski fluid motion craft.">
+  <link rel="stylesheet" href="/static/css/apple-design.css">
+</head>
+<body>
+
+  <!-- Dynamic Ambient Mesh Glows -->
+  <div class="mesh-bg">
+    <div class="mesh-glow-1"></div>
+    <div class="mesh-glow-2"></div>
+    <div class="mesh-glow-3"></div>
+  </div>
+
+  <!-- Dynamic Island / Apple HUD -->
+  <div class="dynamic-island-container">
+    <div id="dynamicIsland" class="dynamic-island">
+      <div id="islandPulse" class="island-icon-pulse"></div>
+      <span id="islandMessage">Synced with Expenz Vault</span>
+    </div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Frosted Navigation Bar -->
+    <header class="header-nav">
+      <div class="brand-section">
+        <div class="brand-badge">
+          <!-- Custom-Created Expenz AI Isometric Prism Logo -->
+          <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="logoGrad1" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0A84FF" />
+                <stop offset="50%" stop-color="#5E5CE6" />
+                <stop offset="100%" stop-color="#BF5AF2" />
+              </linearGradient>
+              <linearGradient id="logoGrad2" x1="16" y1="6" x2="16" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#70D7FF" />
+                <stop offset="100%" stop-color="#30D158" />
+              </linearGradient>
+            </defs>
+            <!-- Hexagonal Diamond Shield Base -->
+            <polygon points="16,3 28,9.5 28,22.5 16,29 4,22.5 4,9.5" fill="url(#logoGrad1)" fill-opacity="0.25" stroke="url(#logoGrad1)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Inner Isometric Facets -->
+            <path d="M16 3V29M4 9.5L28 22.5M28 9.5L4 22.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+            <!-- Upward Financial Growth Delta Vector -->
+            <path d="M10 18L16 11L22 18" stroke="url(#logoGrad2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="11" r="2" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-title">
+            Expenz <span class="version-pill">Expensz AI</span>
+          </div>
+          <div class="brand-subtitle">Fluid Ledger & Financial Intelligence</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Month Selector Capsule with All Time (No emoji) -->
+        <div class="month-picker-capsule">
+          <button id="prevMonthBtn" class="month-btn" title="Previous Month">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <select id="activeMonthSelect" class="month-select">
+            <option value="all">All Time</option>
+            <option value="2026-08" selected>August 2026</option>
+            <option value="2026-07">July 2026</option>
+            <option value="2026-06">June 2026</option>
+            <option value="2026-05">May 2026</option>
+            <option value="2026-04">April 2026</option>
+            <option value="2026-03">March 2026</option>
+            <option value="2026-02">February 2026</option>
+            <option value="2026-01">January 2026</option>
+          </select>
+          <button id="nextMonthBtn" class="month-btn" title="Next Month">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- ⌘K Palette Trigger (Desktop only) -->
+        <button id="cmdkTriggerBtn" class="cmdk-trigger-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Search & Actions</span>
+          <span class="kbd-shortcut">⌘K</span>
+        </button>
+
+        <!-- Log Expense CTA (Desktop header) -->
+        <button id="logExpenseBtn" class="apple-btn apple-btn-primary desktop-log-btn" onclick="openNewExpenseModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Log Expense</span>
+        </button>
+
+        <!-- Theme Toggle Button (Light/Dark) -->
+        <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light / Dark Mode">
+          <svg id="themeIconSun" class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Profile / Workspace Selector -->
+        <button class="workspace-profile-btn" onclick="openWorkspaceModal()" title="Switch Workspace Vault">
+          <div id="workspaceAvatar" class="profile-avatar">P</div>
+          <span id="workspaceLabel" class="profile-label">Personal Vault</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Apple Wallet Card Stack & Key Metrics Deck -->
+    <section class="hero-deck">
+      <!-- Apple Wallet Card -->
+      <div class="apple-wallet-card">
+        <div class="card-specular-highlight"></div>
+        <div class="card-top">
+          <div class="card-chip-badge">
+            <div class="card-chip-icon"></div>
+            <span>Expenz Titanium</span>
+          </div>
+          <div id="cardPeriodBadge" class="card-status-pill">● Live Excel Sync</div>
+        </div>
+
+        <div class="card-balance-group">
+          <div id="heroBalanceLabel" class="card-balance-label">Total Outflow (August 2026)</div>
+          <div id="heroBalanceAmount" class="card-balance-amount tabular">
+            <span class="card-currency-symbol">$</span>0.00
+          </div>
+        </div>
+
+        <div class="card-footer-metrics">
+          <div class="card-metric-col">
+            <span class="card-metric-label">Monthly Target Budget</span>
+            <span id="heroTotalBudget" class="card-metric-val tabular">$0.00</span>
+          </div>
+          <div class="card-metric-col">
+            <span class="card-metric-label">Activity Volume</span>
+            <span id="heroTxCount" class="card-metric-val tabular">0 transactions</span>
+          </div>
+          <div class="card-metric-col card-action-buttons" style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+            <button class="apple-btn apple-btn-secondary" onclick="openBudgetModal()" style="padding: 6px 12px; font-size: 11px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              <span>Edit Budgets</span>
+            </button>
+            <button class="apple-btn apple-btn-secondary" onclick="downloadExcelLedger()" style="padding: 6px 12px; font-size: 11px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Export</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="hero-quick-widgets">
+        <div class="apple-stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon-wrapper blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <span class="stat-trend-pill positive">Daily Pace</span>
+          </div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Daily Average Burn</div>
+            <div id="statAvgDaily" class="stat-card-number tabular">$0.00</div>
+            <div class="stat-card-sub">Smoothed daily spending velocity</div>
+          </div>
+        </div>
+
+        <div class="apple-stat-card" style="cursor: pointer;" onclick="openBudgetModal()" title="Click to edit category budgets">
+          <div class="stat-card-header">
+            <div class="stat-icon-wrapper purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            </div>
+            <span class="stat-trend-pill positive" style="display: flex; align-items: center; gap: 4px;">
+              <span>Edit Budgets</span>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Budget Consumption</div>
+            <div id="statBudgetUsed" class="stat-card-number tabular">0%</div>
+            <div class="stat-card-sub">Across active category limits</div>
+          </div>
+        </div>
+
+        <div class="apple-stat-card" style="grid-column: 1 / -1;">
+          <div class="stat-card-header">
+            <div class="stat-icon-wrapper orange">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <span class="stat-trend-pill positive">Top Category</span>
+          </div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Highest Expense Share</div>
+            <div id="statTopCategory" class="stat-card-number" style="font-size: 18px;">None</div>
+            <div class="stat-card-sub">Dominant spending stream for selected period</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Segmented Navigation Pill (Sliding Indicator) -->
+    <div class="segmented-nav-wrapper desktop-segmented-nav">
+      <div class="segmented-control">
+        <div id="segmentIndicator" class="segment-indicator-pill"></div>
+        <button class="segment-tab active" data-view="overview">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Overview</span>
+        </button>
+        <button class="segment-tab" data-view="ledger">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          <span>Transactions</span>
+        </button>
+        <button class="segment-tab" data-view="budgets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
+          <span>Budgets & Rings</span>
+        </button>
+        <button class="segment-tab" data-view="airdrop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>AI Statement Parser</span>
+        </button>
+        <button class="segment-tab" data-view="copilot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+          <span>Expensz AI</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: OVERVIEW & FLUID CANVAS SPENDING CURVE
+         ===================================================================== -->
+    <div id="view-overview" class="view-panel active">
+      <div class="dashboard-grid">
+        <!-- Fluid Spending Spline Chart -->
+        <div class="glass-section">
+          <div class="section-header-row">
+            <div class="section-title-group">
+              <div class="section-title">
+                <span>Spending Trajectory</span>
+              </div>
+              <div class="section-subtitle">Continuous daily burn curve with dynamic hover & touch inspection</div>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="spendingChart" class="chart-canvas"></canvas>
+            <div id="chartTooltip" class="chart-tooltip-capsule"></div>
+          </div>
+        </div>
+
+        <!-- Quick AI Insights Pulse Card -->
+        <div class="glass-section">
+          <div class="section-header-row">
+            <div class="section-title-group">
+              <div class="section-title">
+                <span class="copilot-aura-sphere" style="width: 14px; height: 14px;"></span>
+                <span>Expensz AI Intelligence</span>
+              </div>
+              <div class="section-subtitle">Real-time heuristics from your ledger</div>
+            </div>
+            <button class="apple-btn apple-btn-ai" onclick="switchView('copilot')" style="padding: 4px 10px; font-size: 11px;">
+              Ask Expensz AI
+            </button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+            <div class="apple-stat-card" style="padding: 14px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--apple-blue);">PACE ASSESSMENT</div>
+              <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                Your daily burn rate is tracked against budget thresholds. No excessive spikes detected across your primary expense streams.
+              </div>
+            </div>
+            <div class="apple-stat-card" style="padding: 14px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--apple-green);">SMART RECOMMENDATION</div>
+              <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                You can import your bank or Amex PDF statement in one click using the AI Parser or ask Expensz AI to break down your subscriptions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 2: TRANSACTIONS LEDGER
+         ===================================================================== -->
+    <div id="view-ledger" class="view-panel">
+      <div class="glass-section">
+        <div class="section-header-row">
+          <div class="section-title-group">
+            <div class="section-title">Transaction Ledger</div>
+            <div class="section-subtitle">Live Excel database synchronized records</div>
+          </div>
+          <div class="ledger-header-actions" style="display: flex; align-items: center; gap: 10px;">
+            <span id="txCountBadge" class="version-pill" style="font-size: 12px; padding: 4px 10px;">0 Records</span>
+            <button id="clearMonthExpensesBtn" class="apple-btn apple-btn-destructive" onclick="openClearExpensesModal()" title="Delete all expenses for this filtered month">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span id="clearMonthBtnText">Clear August Expenses</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="filter-bar">
+          <div class="filter-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="filterSearch" placeholder="Search merchant, description, or notes...">
+          </div>
+
+          <select id="filterCategory" class="filter-select">
+            <option value="">All Categories</option>
+          </select>
+
+          <select id="filterPayment" class="filter-select">
+            <option value="">All Payment Methods</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash">Cash</option>
+            <option value="Apple Pay">Apple Pay</option>
+            <option value="UPI / Online">UPI / Online</option>
+            <option value="Statement Import">Statement Import</option>
+          </select>
+        </div>
+
+        <!-- Transaction Ledger List -->
+        <div id="transactionsList" class="transactions-ledger">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 3: BUDGETS & RINGS
+         ===================================================================== -->
+    <div id="view-budgets" class="view-panel">
+      <div class="glass-section">
+        <div class="section-header-row">
+          <div class="section-title-group">
+            <div class="section-title">Category Budgets & Watch Rings</div>
+            <div class="section-subtitle">Visual capacity indicators based on your custom monthly targets</div>
+          </div>
+          <button class="apple-btn apple-btn-primary" onclick="openBudgetModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>Edit Monthly Budgets</span>
+          </button>
+        </div>
+
+        <div id="budgetRingsGrid" class="budget-rings-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 4: AIRDROP STATEMENT DROPZONE
+         ===================================================================== -->
+    <div id="view-airdrop" class="view-panel">
+      <div class="glass-section">
+        <div class="section-header-row">
+          <div class="section-title-group">
+            <div class="section-title">AI Statement Dropzone</div>
+            <div class="section-subtitle">Drop Bank, Amex, Credit Card PDFs or CSVs for automatic transaction extraction</div>
+          </div>
+        </div>
+
+        <div id="airdropZone" class="airdrop-zone">
+          <div class="airdrop-radar">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          </div>
+          <div class="airdrop-title">Drop Statement to Parse with Expensz AI</div>
+          <div class="airdrop-subtitle">
+            Supports PDF statements, Amex bills, checking summaries, and spreadsheets. Expensz AI will categorize transactions, clean merchant names, and detect refunds.
+          </div>
+          <button class="apple-btn apple-btn-secondary" style="margin-top: 8px;">
+            Choose File from Device / Camera
+          </button>
+          <input type="file" id="statementFileInput" class="airdrop-file-input" accept=".pdf,.csv,.xlsx,.xls,.png,.jpg,.jpeg">
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 5: EXPENSZ AI (COPILOT)
+         ===================================================================== -->
+    <div id="view-copilot" class="view-panel">
+      <div class="copilot-container">
+        <div class="copilot-intelligence-bar">
+          <div class="copilot-glow-badge">
+            <div class="copilot-aura-sphere"></div>
+            <span>Expensz AI Financial Copilot</span>
+          </div>
+          <span class="version-pill">Active Intelligence</span>
+        </div>
+
+        <div id="copilotMessages" class="copilot-messages">
+          <div class="copilot-bubble assistant">
+            <div class="ai-formatted-content">
+              <p>Hello! I am <strong>Expensz AI</strong>, your personal financial intelligence copilot. I have full real-time access to your Excel ledger, spending velocities, and category budgets.</p>
+              <p>How can I assist your financial analysis today?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Prompts Pill Bar -->
+        <div class="copilot-quick-prompts">
+          <button class="prompt-chip" onclick="sendPromptQuery('What are my top 3 biggest expenses this month?')">Top 3 Expenses</button>
+          <button class="prompt-chip" onclick="sendPromptQuery('How much did I spend on Food & Dining compared to my budget?')">Food & Dining Check</button>
+          <button class="prompt-chip" onclick="sendPromptQuery('Give me 3 actionable tips to cut discretionary spending.')">Savings Advice</button>
+          <button class="prompt-chip" onclick="sendPromptQuery('Summarize my net cashflow and spending trend.')">Monthly Summary</button>
+        </div>
+
+        <div class="copilot-input-bar">
+          <input type="text" id="copilotInput" class="copilot-input" placeholder="Ask Expensz AI about your expenses, budgets, cashflow, or spending velocity...">
+          <button id="copilotSendBtn" class="apple-btn apple-btn-primary" style="padding: 10px 18px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =======================================================================
+       MOBILE FLOATING ACTION BUTTON (FAB) & IOS BOTTOM TAB BAR
+       ======================================================================= -->
+  <button id="mobileFabBtn" class="mobile-fab-btn" onclick="openNewExpenseModal()" aria-label="Log New Expense">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  </button>
+
+  <nav id="mobileTabBar" class="mobile-tab-bar">
+    <button class="mobile-tab-item active" data-view="overview" onclick="switchView('overview')">
+      <div class="mobile-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </div>
+      <span class="mobile-tab-label">Overview</span>
+    </button>
+    <button class="mobile-tab-item" data-view="ledger" onclick="switchView('ledger')">
+      <div class="mobile-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </div>
+      <span class="mobile-tab-label">Ledger</span>
+    </button>
+    <button class="mobile-tab-item" data-view="budgets" onclick="switchView('budgets')">
+      <div class="mobile-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
+      </div>
+      <span class="mobile-tab-label">Budgets</span>
+    </button>
+    <button class="mobile-tab-item" data-view="airdrop" onclick="switchView('airdrop')">
+      <div class="mobile-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      </div>
+      <span class="mobile-tab-label">AI Parser</span>
+    </button>
+    <button class="mobile-tab-item" data-view="copilot" onclick="switchView('copilot')">
+      <div class="mobile-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+      </div>
+      <span class="mobile-tab-label">Expensz AI</span>
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       MODAL 1: LOG / EDIT EXPENSE SHEET
+       ======================================================================= -->
+  <div id="expenseModal" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <div id="expenseModalTitle" class="modal-title">Log New Expense</div>
+        <button class="modal-close-btn" onclick="window.motion.closeModal('expenseModal')">✕</button>
+      </div>
+
+      <form id="expenseForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" id="expenseDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount ($)</label>
+            <input type="number" id="expenseAmount" step="0.01" min="0.01" class="form-input" placeholder="e.g. 45.50" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="expenseCategory" class="form-input" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Method</label>
+            <select id="expensePayment" class="form-input">
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash</option>
+              <option value="Apple Pay">Apple Pay</option>
+              <option value="UPI / Online">UPI / Online</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Description / Merchant</label>
+            <input type="text" id="expenseDescription" class="form-input" placeholder="e.g. Whole Foods, Uber, Apple Store">
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="apple-btn apple-btn-secondary" onclick="window.motion.closeModal('expenseModal')">Cancel</button>
+          <button type="submit" class="apple-btn apple-btn-primary">Save to Ledger</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: BUDGET SETTINGS & EDIT SHEET
+       ======================================================================= -->
+  <div id="budgetModal" class="modal-overlay">
+    <div class="modal-sheet" style="max-width: 580px;">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">Edit Monthly Category Budgets</div>
+        <button class="modal-close-btn" onclick="window.motion.closeModal('budgetModal')">✕</button>
+      </div>
+      <div style="font-size: 13px; color: var(--text-secondary);">
+        Set your monthly target expenditure limits per category. Changes sync directly to your Excel database.
+      </div>
+
+      <div id="budgetEditList" class="budget-edit-list">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="budget-total-summary-bar">
+        <span class="budget-total-title">Total Monthly Target Budget</span>
+        <span id="budgetEditTotalSum" class="budget-total-amount">$0.00</span>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="apple-btn apple-btn-secondary" onclick="resetDefaultBudgets()" style="font-size: 12px;">
+          Reset Standard Defaults
+        </button>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="apple-btn apple-btn-secondary" onclick="window.motion.closeModal('budgetModal')">Cancel</button>
+          <button type="button" class="apple-btn apple-btn-primary" onclick="saveBudgetsForm()">Save Budget Targets</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: ⌘K COMMAND MENU
+       ======================================================================= -->
+  <div id="cmdkModal" class="modal-overlay">
+    <div class="modal-sheet cmdk-dialog">
+      <div class="sheet-drag-handle"></div>
+      <div class="cmdk-search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search action...">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="cmdk-list">
+        <div class="cmdk-group-title">Quick Actions</div>
+        <div class="cmdk-item" onclick="executeCmdkAction('new_expense')">
+          <div class="cmdk-item-left">
+            <span>➕</span>
+            <span>Log New Expense</span>
+          </div>
+          <span class="kbd-shortcut">N</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('edit_budgets')">
+          <div class="cmdk-item-left">
+            <span>🎯</span>
+            <span>Edit Monthly Budgets</span>
+          </div>
+          <span class="kbd-shortcut">B</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('upload_statement')">
+          <div class="cmdk-item-left">
+            <span>📄</span>
+            <span>Upload Statement (AI Parser)</span>
+          </div>
+          <span class="kbd-shortcut">S</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('copilot')">
+          <div class="cmdk-item-left">
+            <span>✨</span>
+            <span>Open Expensz AI Copilot</span>
+          </div>
+          <span class="kbd-shortcut">C</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('export_excel')">
+          <div class="cmdk-item-left">
+            <span>📊</span>
+            <span>Export Excel Spreadsheet</span>
+          </div>
+          <span class="kbd-shortcut">E</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('toggle_theme')">
+          <div class="cmdk-item-left">
+            <span>🌗</span>
+            <span>Toggle Light / Dark Mode</span>
+          </div>
+          <span class="kbd-shortcut">T</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('clear_expenses')">
+          <div class="cmdk-item-left">
+            <span>🗑️</span>
+            <span>Clear Filtered Expenses</span>
+          </div>
+          <span class="kbd-shortcut">D</span>
+        </div>
+        <div class="cmdk-item" onclick="executeCmdkAction('switch_workspace')">
+          <div class="cmdk-item-left">
+            <span>🔐</span>
+            <span>Switch Workspace Vault</span>
+          </div>
+          <span class="kbd-shortcut">W</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: WORKSPACE SWITCHER
+       ======================================================================= -->
+  <div id="workspaceModal" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">Workspace & Personal Vault</div>
+        <button class="modal-close-btn" onclick="window.motion.closeModal('workspaceModal')">✕</button>
+      </div>
+      <div style="font-size: 13px; color: var(--text-secondary);">
+        Switch between isolated multi-user budgets and ledgers. Each vault maintains its own separate Excel file.
+      </div>
+      <div class="form-group" style="margin-top: 10px;">
+        <label class="form-label">Vault / User ID</label>
+        <input type="text" id="workspaceInput" class="form-input" placeholder="e.g. saransh, family, business">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button class="apple-btn apple-btn-secondary" onclick="window.motion.closeModal('workspaceModal')">Cancel</button>
+        <button class="apple-btn apple-btn-primary" onclick="saveWorkspace()">Switch Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: STATEMENT BATCH REVIEW & COMMIT TABLE
+       ======================================================================= -->
+  <div id="statementReviewModal" class="modal-overlay">
+    <div class="modal-sheet" style="max-width: 780px;">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">Review Extracted Transactions</div>
+        <button class="modal-close-btn" onclick="window.motion.closeModal('statementReviewModal')">✕</button>
+      </div>
+      <div style="font-size: 13px; color: var(--text-secondary);">
+        Review AI-extracted transactions before saving them into your Excel ledger. Uncheck items to skip them.
+      </div>
+
+      <div style="max-height: 380px; overflow-y: auto; margin-top: 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+        <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left;">
+          <thead>
+            <tr style="background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--border-subtle);">
+              <th style="padding: 10px; width: 30px;"><input type="checkbox" checked onclick="document.querySelectorAll('.staged-checkbox').forEach(c => c.checked = this.checked)"></th>
+              <th style="padding: 10px;">Date</th>
+              <th style="padding: 10px;">Description</th>
+              <th style="padding: 10px;">Category</th>
+              <th style="padding: 10px; text-align: right;">Amount ($)</th>
+            </tr>
+          </thead>
+          <tbody id="stagedTransactionsBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button class="apple-btn apple-btn-secondary" onclick="window.motion.closeModal('statementReviewModal')">Discard</button>
+        <button class="apple-btn apple-btn-primary" onclick="commitStagedTransactions()">Import Selected into Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 6: CLEAR EXPENSES CONFIRMATION MODAL
+       ======================================================================= -->
+  <div id="clearConfirmModal" class="modal-overlay">
+    <div class="modal-sheet" style="max-width: 480px;">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title" style="color: var(--apple-red); display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>Clear Expense Records</span>
+        </div>
+        <button class="modal-close-btn" onclick="window.motion.closeModal('clearConfirmModal')">✕</button>
+      </div>
+      <div style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5;">
+        Are you sure you want to delete all <strong id="clearConfirmCount" style="color: var(--text-primary);">0</strong> expense records for <strong id="clearConfirmMonthLabel" style="color: var(--text-primary);">Selected Month</strong> from your Excel ledger?
+      </div>
+      <div style="font-size: 12px; color: var(--apple-red); background: rgba(255, 69, 58, 0.08); border: 1px solid rgba(255, 69, 58, 0.2); padding: 10px 14px; border-radius: var(--radius-sm); margin-top: 4px;">
+        ⚠️ This action cannot be undone. All matching transaction rows will be permanently deleted from the Excel database.
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button type="button" class="apple-btn apple-btn-secondary" onclick="window.motion.closeModal('clearConfirmModal')">Cancel</button>
+        <button type="button" class="apple-btn apple-btn-destructive-solid" onclick="confirmClearExpenses()">Delete Records</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/motion.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
